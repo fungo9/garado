@@ -165,18 +165,49 @@ function folderUI(cb){
 }
 function fillSel(sel){
   var s=document.getElementById('fs');if(!s)return;
-  s.innerHTML='<option value="">Sem pasta</option>'+FOLD.map(function(n){return'<option value="'+esc(n)+'">📁 '+esc(n)+'</option>'}).join('');
+  s.innerHTML='<option value="">Sem pasta</option>'+FOLD.map(function(n){return'<option value="'+esc(n)+'">'+esc(n)+'</option>'}).join('');
   s.value=FOLD.indexOf(sel)>=0?sel:'';
+}
+function ioBar(cid,tid){
+  return '<div class="row"><button class="s" id="bf" type="button">Carregar arquivo</button><button class="s" id="bp" type="button">Colar</button><input id="fi" type="file" style="display:none"><span class="mu" id="im"></span></div>';
+}
+function ioUI(cid,tid){
+  var fi=document.getElementById('fi'),bf=document.getElementById('bf'),bp=document.getElementById('bp'),im=document.getElementById('im');
+  function say(t,w){im.className=w?'warn':'mu';im.textContent=t}
+  bf.onclick=function(){fi.value='';fi.click()};
+  fi.onchange=function(){
+    var f=fi.files&&fi.files[0];if(!f)return;
+    var r=new FileReader();
+    r.onload=function(){
+      document.getElementById(cid).value=String(r.result);
+      var t=document.getElementById(tid);
+      if(t&&!t.value.trim())t.value=f.name.replace(/\.[^.]+$/,'').slice(0,80);
+      say('Carregado: '+f.name)
+    };
+    r.onerror=function(){say('Não consegui ler o arquivo.',1)};
+    r.readAsText(f);
+  };
+  bp.onclick=async function(){
+    try{
+      var tx=await navigator.clipboard.readText();
+      if(!tx){say('Área de transferência vazia.',1);return}
+      document.getElementById(cid).value=tx;say('Colado ('+tx.length+' caracteres)');
+    }catch(e){
+      var c=document.getElementById(cid);c.focus();
+      say('Sem permissão: segure no campo abaixo e toque em Colar.',1);
+    }
+  };
 }
 function home(){
   if(!TK){connectCard();return}
   app.innerHTML='<div class="card"><input id="t" maxlength="80" placeholder="Título do script (ex: Auto Farm)">'+
-  '<div class="row"><select id="fs"></select></div>'+folderBox()+
+  '<div class="row"><select id="fs"></select></div>'+folderBox()+ioBar()+
   '<textarea id="c" placeholder="-- Cole seu script Lua aqui"></textarea>'+
   '<div class="row"><button id="go">Criar paste</button><span class="mu" id="msg"></span></div></div>';
   var s=document.getElementById('fs');fillSel(LASTF);
   s.onchange=function(){LASTF=this.value};
   folderUI(function(n){LASTF=n;fillSel(n)});
+  ioUI('c','t');
   loadFolders().then(function(){var e=document.getElementById('fs');if(e)fillSel(e.value||LASTF)}).catch(function(){});
   document.getElementById('go').onclick=create;
 }
@@ -206,7 +237,7 @@ async function meus(){
     FOLD.concat(['']).forEach(function(n){
       var it=by[n]||[];if(n===''&&!it.length)return;
       var h=document.createElement('div');h.className='fh';
-      var ht=document.createElement('span');ht.textContent=n?'📁 '+n:'Sem pasta';h.appendChild(ht);
+      var ht=document.createElement('span');ht.textContent=n?''+n:'Sem pasta';h.appendChild(ht);
       if(n){(function(n,it){
         var idx=realFolders.indexOf(n);
         var grp=document.createElement('span');grp.style.cssText='display:flex;gap:6px;flex-wrap:wrap';
@@ -258,7 +289,7 @@ async function view(id){
   app.innerHTML='<div class="card mu">Carregando…</div>';
   try{
     var x=await load(id),raw=rawUrl(x.owner,id),mine=TK&&ME&&x.owner===ME;
-    app.innerHTML='<div class="card"><b style="font-size:18px">'+esc(x.title)+'</b><div class="mu">'+(x.folder?'📁 '+esc(x.folder)+' · ':'')+fmt(x.t)+' · '+x.code.split('\n').length+' linhas · '+(x.pub?'<span class="warn">público</span>':'unlisted')+'</div>'+
+    app.innerHTML='<div class="card"><b style="font-size:18px">'+esc(x.title)+'</b><div class="mu">'+(x.folder?''+esc(x.folder)+' · ':'')+fmt(x.t)+' · '+x.code.split('\n').length+' linhas · '+(x.pub?'<span class="warn">público</span>':'unlisted')+'</div>'+
     '<div class="row"><button id="cp">Copiar script</button><button class="s" id="rw">Copiar URL</button>'+
     '<button class="s" id="ls">Copiar loadstring</button>'+
     (mine?'<button class="s" id="ed">Editar</button>'+(x.pub?'<button class="s" id="un">Tornar unlisted</button>':'')+'<button class="s" id="dl" style="color:#ff5c5c">Deletar</button>':'')+
@@ -287,12 +318,13 @@ async function view(id){
 }
 function editar(id,x){
   app.innerHTML='<div class="card"><b>Editar script</b><input id="et" maxlength="80" style="margin-top:10px">'+
-  '<div class="row"><select id="fs"></select></div>'+folderBox()+
+  '<div class="row"><select id="fs"></select></div>'+folderBox()+ioBar()+
   '<textarea id="ec"></textarea><div class="row"><button id="sv">Salvar alterações</button><button class="s" id="cn">Cancelar</button><span class="mu" id="em"></span></div></div>';
   document.getElementById('et').value=x.title;document.getElementById('ec').value=x.code;
   if(x.folder&&FOLD.indexOf(x.folder)<0){FOLD.push(x.folder)}
   fillSel(x.folder);
   folderUI(function(n){fillSel(n)});
+  ioUI('ec','et');
   loadFolders().then(function(){var e=document.getElementById('fs');if(e)fillSel(e.value)}).catch(function(){});
   document.getElementById('cn').onclick=function(){view(id)};
   document.getElementById('sv').onclick=async function(){

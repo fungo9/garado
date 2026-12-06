@@ -1,342 +1,57 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PasteScript</title>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTVZ HUB</title>
 <style>
-:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#000;--card:#07100a;--tx:#d9ffe4;--mu:#6fa883;--bd:#14391f;--ac:#39ff14;--code:#020a05}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.w{max-width:860px;margin:0 auto;padding:20px 16px 60px}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
-header a.logo{color:var(--tx);text-decoration:none;font-weight:700;font-size:20px}
-header a.logo span{color:var(--ac);text-shadow:0 0 10px #39ff14}
-nav{display:flex;gap:6px}nav a{color:var(--mu);text-decoration:none;font-weight:600;padding:7px 12px;border-radius:8px;font-size:14px}
-nav a.on{background:var(--ac);color:#021407;box-shadow:0 0 12px #39ff1455}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 0 18px #39ff1414}
-input,textarea,select{width:100%;background:var(--code);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:10px;font:inherit}
-input:focus,textarea:focus,select:focus{outline:0;border-color:var(--ac);box-shadow:0 0 8px #39ff1466}
-select{width:auto;min-width:150px;flex:1;max-width:100%}
-textarea{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;min-height:320px;resize:vertical;margin-top:10px;white-space:pre;overflow:auto}
-button,a.btn{display:inline-block;background:var(--ac);color:#021407;box-shadow:0 0 12px #39ff1455;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
-button.s,a.btn.s{background:var(--code);color:var(--ac);border:1px solid #39ff1466;box-shadow:none}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
-pre{background:var(--code);border:1px solid var(--bd);border-radius:8px;padding:12px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:12px 0 0;max-height:70vh}
-.mu{color:var(--mu);font-size:13px}
-.item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--bd);cursor:pointer}
-.item:first-child{border-top:0}.item b{word-break:break-word}
-.warn{color:#ff9c3a}
-.fh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 0 2px;font-weight:700;color:var(--ac);font-size:14px}.fh:first-child{margin-top:8px}
-.tag{font-size:11px;color:#ff9c3a;border:1px solid #ff9c3a66;border-radius:6px;padding:0 5px;margin-left:6px}
-a.l{color:var(--ac)}
-</style>
-</head>
-<body>
-<div class="w">
-<header><a href="#" class="logo">Paste<span>Script</span></a><nav><a href="#meus" id="nm">Meus scripts</a><a href="#" id="np">Paste</a></nav></header>
-<div id="app"></div>
-<div id="foot" class="mu" style="margin-top:24px"></div>
-</div>
+:root{--bg:#0f0f14;--card:#181820;--bd:#2a2a36;--ac:#00e676;--tx:#f2f2f5;--mu:#8b8b99}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--tx);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px}
+.card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:22px}
+h1{margin:0 0 16px;font-size:22px}h1 span{color:var(--ac)}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1;padding:12px 4px;border-radius:10px;border:1px solid var(--bd);background:#22222c;color:var(--tx);font-weight:700;font-size:12px;cursor:pointer}
+.tabs button.on{background:var(--ac);color:#04140a;border-color:var(--ac)}
+.step{border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.step.ok{border-color:var(--ac)}
+.step b{display:block;margin-bottom:10px;font-size:14px}
+.btn{display:block;width:100%;padding:14px;border-radius:10px;border:2px solid #000;background:var(--ac);color:#04140a;font-weight:800;font-size:13px;cursor:pointer}
+.btn[disabled]{background:#0e7a4a;color:#8fb9a2;cursor:default}
+.keybox{border:1px dashed var(--ac);border-radius:12px;background:#09090d;text-align:center;padding:18px 8px;margin:10px 0;font:700 20px ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;user-select:none;-webkit-user-select:none}
+.mu{color:var(--mu);font-size:13px;margin:0 0 8px}
+</style></head><body>
+<div class="card"><h1><span>GTVZ HUB</span> · PEGAR CHAVE</h1><div id="app"></div></div>
 <script>
-var FN='pastescript.lua',SEP=' › ',CFG='pastescript-folders.json',FOLD=[],FCFG=[],DEL={},NEW={},DESC={},DELF={},CFGID='',LASTF='',app=document.getElementById('app'),TK=lsGet('ps_token'),ME=lsGet('ps_login');
-function lsGet(k){try{return localStorage.getItem(k)||''}catch(e){return''}}
-function lsSet(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function fmt(t){try{return new Date(t).toLocaleString('pt-BR')}catch(e){return''}}
-function copy(txt,btn){
-  function ok(){var o=btn.textContent;btn.textContent='Copiado!';setTimeout(function(){btn.textContent=o},1200)}
-  function fb(){var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}t.remove()}
-  try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}
+(function(){
+// Canais (troque os links abaixo)
+var CH=["https://www.youtube.com/@GT_MINGUI","https://www.youtube.com/@GT_MINGUI"];
+var E={"BNN":{"a":[55,130,233,15,150,94,25,138,211,19,13,167,102,39,243,83],"b":[6,176,223,75,175,6,73,199,224,88,58,248,60,113,167,20]},"SPD":{"a":[162,58,243,32,145,212,16,109,142,24,62,18,108,112,23,10],"b":[145,11,202,113,167,146,88,95,217,32,108,77,54,38,67,77]},"LITE":{"a":[108,75,35,220,143,12,57,250,13,102,150,148,16,243,150,161],"b":[94,127,27,151,188,84,111,205,92,40,163,203,74,165,194,230]}};
+var NAMES={BNN:"GTVZ HUB BNN",SPD:"GTVZ HUB SPD",LITE:"GTVZ HUB LITE"};
+var app=document.getElementById("app"),cur="BNN";
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function done(t,i){return ls("g_"+t+"_"+i)==="1"}
+function mk(t){var e=E[t],a=e.a.slice().reverse(),b=e.b.slice().reverse(),s="";
+ for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]^b[i]);return s}
+function render(rev){
+ var h='<div class="tabs">';
+ Object.keys(NAMES).forEach(function(t){h+='<button data-t="'+t+'" class="'+(t==cur?"on":"")+'">'+NAMES[t]+'</button>'});
+ h+='</div>';
+ if(rev){
+  h+='<p class="mu">SUA CHAVE ('+NAMES[cur]+'):</p><div class="keybox" id="kb">'+mk(cur)+'</div><button class="btn" id="cp">COPIAR CHAVE</button>';
+ }else{
+  [0,1].forEach(function(i){var d=done(cur,i);
+   h+='<div class="step'+(d?" ok":"")+'"><b>PASSO '+(i+1)+' · INSCREVA-SE NO CANAL '+(i+1)+'</b><button class="btn" data-s="'+i+'"'+(d?" disabled":"")+'>'+(d?"✔ CONCLUÍDO":"ABRIR CANAL")+'</button></div>'});
+  h+='<button class="btn" id="lib">LIBERAR CHAVE</button><p class="mu" id="msg" style="margin-top:10px"></p>';
+ }
+ app.innerHTML=h;
+ [].forEach.call(app.querySelectorAll(".tabs button"),function(b){b.onclick=function(){cur=b.dataset.t;render(false)}});
+ [].forEach.call(app.querySelectorAll("[data-s]"),function(b){b.onclick=function(){
+  var i=+b.dataset.s;window.open(CH[i],"_blank");b.disabled=true;b.textContent="Verificando...";
+  setTimeout(function(){ls("g_"+cur+"_"+i,"1");render(false)},6000)}});
+ var l=document.getElementById("lib");if(l)l.onclick=function(){
+  if(done(cur,0)&&done(cur,1))render(true);else document.getElementById("msg").textContent="Conclua os 2 passos primeiro."};
+ var c=document.getElementById("cp");if(c)c.onclick=function(){
+  var k=mk(cur);function ok(){c.textContent="COPIADO!"}
+  try{navigator.clipboard.writeText(k).then(ok)}catch(e){var t=document.createElement("textarea");t.value=k;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();ok()}}
 }
-async function gh(path,o){
-  o=o||{};var h={'Accept':'application/vnd.github+json'};
-  if(TK)h.Authorization='Bearer '+TK;if(o.body)h['Content-Type']='application/json';
-  var r=await fetch('https://api.github.com'+path,{method:o.method||'GET',cache:'no-store',headers:h,body:o.body?JSON.stringify(o.body):undefined});
-  if(r.status===204)return null;
-  var j={};try{j=await r.json()}catch(e){}
-  if(!r.ok){var e=new Error(j.message||('Erro '+r.status));e.status=r.status;throw e}
-  return j;
-}
-function rawUrl(owner,id){return'https://gist.githubusercontent.com/'+owner+'/'+id+'/raw/'+FN}
-function nav(){var h=location.hash.replace('#','');document.getElementById('nm').className=h==='meus'?'on':'';document.getElementById('np').className=h==='meus'?'':'on'}
-function foot(){
-  var f=document.getElementById('foot');
-  f.innerHTML=TK?'Conectado'+(ME?' como <b>@'+esc(ME)+'</b>':'')+' · <a href="#" class="l" id="out">Desconectar</a>':'';
-  var o=document.getElementById('out');if(o)o.onclick=function(e){e.preventDefault();TK='';ME='';lsSet('ps_token','');lsSet('ps_login','');route()};
-}
-function connectCard(){
-  app.innerHTML='<div class="card"><b>Conectar ao GitHub</b>'+
-  '<p class="mu">Os scripts são salvos como Gists secretos (unlisted) na sua conta: não aparecem em buscas nem no seu perfil, mas cada um ganha um link raw que funciona no loadstring. '+
-  'Crie um token <b>classic</b> com a permissão <b>gist</b> (e só ela) e cole abaixo. O token fica salvo apenas neste navegador.</p>'+
-  '<div class="row"><a class="btn s" target="_blank" rel="noopener" href="https://github.com/settings/tokens/new?scopes=gist&description=PasteScript">Criar token no GitHub</a></div>'+
-  '<form id="lf" autocomplete="on" method="post" action="#">'+
-  '<input type="text" name="username" value="PasteScript" autocomplete="username" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'+
-  '<input id="tk" name="password" type="password" placeholder="ghp_..." style="margin-top:12px" autocomplete="current-password">'+
-  '<div class="row"><button id="sv" type="submit">Conectar</button><span class="mu" id="msg"></span></div></form>'+
-  '<p class="mu" style="margin-top:12px">Dica: quando o Chrome perguntar, toque em <b>Salvar senha</b>. Assim, depois de limpar os dados, o token é preenchido sozinho. Ao limpar, desmarque \'Cookies e dados de sites\' se quiser continuar conectado.</p></div>';
-  document.getElementById('lf').onsubmit=async function(ev){
-    ev.preventDefault();
-    var v=document.getElementById('tk').value.trim(),m=document.getElementById('msg');
-    if(!v){m.textContent='Cole o token.';return}
-    m.textContent='Verificando…';TK=v;
-    try{var u=await gh('/user');ME=u.login;lsSet('ps_token',TK);lsSet('ps_login',ME);route()}
-    catch(e){TK='';m.className='warn';m.textContent='Token inválido ou sem permissão.'}
-  };
-}
-function route(){
-  nav();foot();
-  var h=location.hash.replace('#','');
-  if(h==='meus')meus();else if(h)view(h);else home();
-}
-function parseD(d){d=d||'';var i=d.indexOf(SEP);return i>0?{f:d.slice(0,i),t:d.slice(i+SEP.length)||'Sem título'}:{f:'',t:d||'Sem título'}}
-function mkD(f,t){t=t||'Sem título';return f?f+SEP+t:t}
-async function saveFCFG(){
-  var f={};f[CFG]={content:JSON.stringify(FCFG)};
-  if(CFGID)await gh('/gists/'+CFGID,{method:'PATCH',body:{files:f}});
-  else{var g=await gh('/gists',{method:'POST',body:{description:'PasteScript pastas (não apagar)',public:false,files:f}});CFGID=g.id}
-}
-async function loadFolders(gs){
-  if(!gs)gs=await gh('/gists?per_page=100');
-  var cfg=[],extra=[],seen={};gs.forEach(function(g){if(DESC[g.id]!==undefined)g.description=DESC[g.id]});
-  for(var i=0;i<gs.length;i++){var g=gs[i];
-    if(g.files&&g.files[CFG]){CFGID=g.id;try{var c=await gh('/gists/'+g.id);cfg=JSON.parse(c.files[CFG].content)||[]}catch(e){}break}}
-  cfg.forEach(function(n){if(n&&!DELF[n]&&FCFG.indexOf(n)<0)FCFG.push(n)});
-  FCFG=FCFG.filter(function(n){return !DELF[n]});
-  FCFG.forEach(function(n){seen[n]=1});
-  gs.forEach(function(g){if(g.files&&g.files[FN]){var p=parseD(g.description);if(p.f&&!seen[p.f]){seen[p.f]=1;extra.push(p.f)}}});
-  extra.sort(function(a,b){return a.localeCompare(b)});
-  FOLD=FCFG.concat(extra);
-  return gs;
-}
-async function addFolder(n){
-  n=String(n).replace(/›/g,'').trim().slice(0,40);
-  if(!n)throw new Error('Digite o nome da pasta.');
-  delete DELF[n];
-  if(FOLD.indexOf(n)<0){
-    FCFG.push(n);await saveFCFG();
-    FOLD.push(n);
-  }
-  return n;
-}
-async function delFolder(n,items){
-  for(var i=0;i<items.length;i++){
-    var g=items[i].g,d=mkD('',items[i].t);
-    await gh('/gists/'+g.id,{method:'PATCH',body:{description:d}});
-    DESC[g.id]=d;g.description=d;if(NEW[g.id])NEW[g.id].description=d;
-  }
-  FCFG=FCFG.filter(function(x){return x!==n});DELF[n]=1;
-  FOLD=FOLD.filter(function(x){return x!==n});
-  await saveFCFG();
-}
-async function renameFolder(oldName,items,newName){
-  for(var i=0;i<items.length;i++){
-    var g=items[i].g,d=mkD(newName,items[i].t);
-    await gh('/gists/'+g.id,{method:'PATCH',body:{description:d}});
-    DESC[g.id]=d;g.description=d;if(NEW[g.id])NEW[g.id].description=d;
-  }
-  var idx=FCFG.indexOf(oldName);
-  if(idx>=0)FCFG[idx]=newName;else FCFG.push(newName);
-  delete DELF[newName];
-  await saveFCFG();
-  var idx2=FOLD.indexOf(oldName);if(idx2>=0)FOLD[idx2]=newName;
-}
-async function moveFolder(n,dir){
-  var arr=FOLD.filter(function(x){return x!==''});
-  var i=arr.indexOf(n),j=i+dir;
-  if(i<0||j<0||j>=arr.length)return;
-  var tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;
-  FCFG=arr.slice();FOLD=arr.slice();
-  await saveFCFG();
-}
-function folderBox(){
-  return '<div class="row"><button class="s" id="nf" type="button">+ Nova pasta</button></div>'+
-  '<div class="row" id="nfb" style="display:none"><input id="nfi" maxlength="40" placeholder="Nome da pasta" style="flex:1;min-width:140px"><button id="nfc" type="button">Criar pasta</button><span class="mu" id="nfm"></span></div>';
-}
-function folderUI(cb){
-  var b=document.getElementById('nf'),box=document.getElementById('nfb'),i=document.getElementById('nfi'),c=document.getElementById('nfc'),m=document.getElementById('nfm');
-  b.onclick=function(){box.style.display=box.style.display==='none'?'flex':'none';if(box.style.display==='flex')i.focus()};
-  c.onclick=async function(){
-    m.className='mu';m.textContent='Criando…';
-    try{var n=await addFolder(i.value);i.value='';box.style.display='none';m.textContent='';cb(n)}
-    catch(e){m.className='warn';m.textContent=e.message}
-  };
-}
-function fillSel(sel){
-  var s=document.getElementById('fs');if(!s)return;
-  s.innerHTML='<option value="">Sem pasta</option>'+FOLD.map(function(n){return'<option value="'+esc(n)+'">'+esc(n)+'</option>'}).join('');
-  s.value=FOLD.indexOf(sel)>=0?sel:'';
-}
-function ioBar(cid,tid){
-  return '<div class="row"><button class="s" id="bf" type="button">Carregar arquivo</button><button class="s" id="bp" type="button">Colar</button><input id="fi" type="file" style="display:none"><span class="mu" id="im"></span></div>';
-}
-function ioUI(cid,tid){
-  var fi=document.getElementById('fi'),bf=document.getElementById('bf'),bp=document.getElementById('bp'),im=document.getElementById('im');
-  function say(t,w){im.className=w?'warn':'mu';im.textContent=t}
-  bf.onclick=function(){fi.value='';fi.click()};
-  fi.onchange=function(){
-    var f=fi.files&&fi.files[0];if(!f)return;
-    var r=new FileReader();
-    r.onload=function(){
-      document.getElementById(cid).value=String(r.result);
-      var t=document.getElementById(tid);
-      if(t&&!t.value.trim())t.value=f.name.replace(/\.[^.]+$/,'').slice(0,80);
-      say('Carregado: '+f.name)
-    };
-    r.onerror=function(){say('Não consegui ler o arquivo.',1)};
-    r.readAsText(f);
-  };
-  bp.onclick=async function(){
-    try{
-      var tx=await navigator.clipboard.readText();
-      if(!tx){say('Área de transferência vazia.',1);return}
-      document.getElementById(cid).value=tx;say('Colado ('+tx.length+' caracteres)');
-    }catch(e){
-      var c=document.getElementById(cid);c.focus();
-      say('Sem permissão: segure no campo abaixo e toque em Colar.',1);
-    }
-  };
-}
-function home(){
-  if(!TK){connectCard();return}
-  app.innerHTML='<div class="card"><input id="t" maxlength="80" placeholder="Título do script (ex: Auto Farm)">'+
-  '<div class="row"><select id="fs"></select></div>'+folderBox()+ioBar()+
-  '<textarea id="c" placeholder="-- Cole seu script Lua aqui"></textarea>'+
-  '<div class="row"><button id="go">Criar paste</button><span class="mu" id="msg"></span></div></div>';
-  var s=document.getElementById('fs');fillSel(LASTF);
-  s.onchange=function(){LASTF=this.value};
-  folderUI(function(n){LASTF=n;fillSel(n)});
-  ioUI('c','t');
-  loadFolders().then(function(){var e=document.getElementById('fs');if(e)fillSel(e.value||LASTF)}).catch(function(){});
-  document.getElementById('go').onclick=create;
-}
-async function create(){
-  var c=document.getElementById('c').value,t=document.getElementById('t').value.trim(),fo=document.getElementById('fs').value,m=document.getElementById('msg');
-  if(!c.trim()){m.textContent='Cole um script primeiro.';return}
-  m.className='mu';m.textContent='Salvando…';
-  var f={};f[FN]={content:c};
-  try{var g=await gh('/gists',{method:'POST',body:{description:mkD(fo,t),public:false,files:f}});LASTF=fo;NEW[g.id]=g;location.hash=g.id}
-  catch(e){m.className='warn';m.textContent='Erro: '+e.message}
-}
-async function meus(){
-  if(!TK){connectCard();return}
-  app.innerHTML='<div class="card"><b>Meus scripts</b>'+folderBox()+'<div id="list" class="mu" style="margin-top:8px">Carregando…</div></div>';
-  var l=document.getElementById('list');
-  folderUI(function(){meus()});
-  try{
-    var gs=await gh('/gists?per_page=100');
-    gs=gs.filter(function(g){return !DEL[g.id]});
-    Object.keys(NEW).forEach(function(k){if(!DEL[k]&&!gs.some(function(g){return g.id===k}))gs.unshift(NEW[k])});
-    await loadFolders(gs);
-    gs=gs.filter(function(g){return g.files&&g.files[FN]});
-    if(!gs.length&&!FOLD.length){l.textContent='Você ainda não hospedou nenhum script.';return}
-    var by={};gs.forEach(function(g){var p=parseD(g.description);(by[p.f]=by[p.f]||[]).push({g:g,t:p.t})});
-    l.innerHTML='';
-    var realFolders=FOLD.filter(function(x){return x!==''});
-    FOLD.concat(['']).forEach(function(n){
-      var it=by[n]||[];if(n===''&&!it.length)return;
-      var h=document.createElement('div');h.className='fh';
-      var ht=document.createElement('span');ht.textContent=n?''+n:'Sem pasta';h.appendChild(ht);
-      if(n){(function(n,it){
-        var idx=realFolders.indexOf(n);
-        var grp=document.createElement('span');grp.style.cssText='display:flex;gap:6px;flex-wrap:wrap';
-        var up=document.createElement('button');up.type='button';up.className='s';up.textContent='▲';
-        up.style.cssText='padding:4px 9px;font-size:12px';up.disabled=idx<=0;
-        up.onclick=async function(){up.disabled=true;try{await moveFolder(n,-1);meus()}catch(e){up.disabled=false}};
-        var dn=document.createElement('button');dn.type='button';dn.className='s';dn.textContent='▼';
-        dn.style.cssText='padding:4px 9px;font-size:12px';dn.disabled=idx<0||idx>=realFolders.length-1;
-        dn.onclick=async function(){dn.disabled=true;try{await moveFolder(n,1);meus()}catch(e){dn.disabled=false}};
-        var rn=document.createElement('button');rn.type='button';rn.className='s';rn.textContent='Renomear';
-        rn.style.cssText='padding:4px 10px;font-size:12px';
-        rn.onclick=async function(){
-          var nn=prompt('Novo nome da pasta:',n);
-          if(nn===null)return;
-          nn=String(nn).replace(/›/g,'').trim().slice(0,40);
-          if(!nn||nn===n)return;
-          rn.disabled=true;rn.textContent='Renomeando…';
-          try{await renameFolder(n,it,nn);meus()}catch(e){rn.disabled=false;rn.textContent='Erro: '+e.message}
-        };
-        var db=document.createElement('button');db.type='button';db.className='s';db.textContent='Deletar pasta';
-        db.style.cssText='color:#ff5c5c;padding:4px 10px;font-size:12px';
-        var arm=false;
-        db.onclick=async function(){
-          if(!arm){arm=true;db.textContent=it.length?'Confirmar? Scripts vão p/ "Sem pasta"':'Confirmar exclusão?';db.style.background='#ff5c5c';db.style.color='#fff';
-            setTimeout(function(){arm=false;db.textContent='Deletar pasta';db.style.background='';db.style.color='#ff5c5c'},4000);return}
-          db.disabled=true;db.textContent='Deletando…';
-          try{await delFolder(n,it);meus()}catch(e){db.disabled=false;db.textContent='Erro: '+e.message}
-        };
-        grp.appendChild(up);grp.appendChild(dn);grp.appendChild(rn);grp.appendChild(db);
-        h.appendChild(grp);
-      })(n,it)}
-      l.appendChild(h);
-      if(!it.length){var em=document.createElement('div');em.className='mu';em.textContent='Pasta vazia.';l.appendChild(em)}
-      it.forEach(function(x){var e=document.createElement('div');e.className='item';
-        e.innerHTML='<b>'+esc(x.t)+(x.g.public?'<span class="tag">público</span>':'')+'</b><span class="mu">'+fmt(x.g.updated_at)+'</span>';
-        e.onclick=function(){location.hash=x.g.id};l.appendChild(e)});
-    });
-  }catch(e){l.className='warn';l.textContent='Erro ao carregar: '+e.message}
-}
-async function load(id){
-  var g=await gh('/gists/'+id),f=g.files&&g.files[FN];
-  if(!f)throw new Error('Paste não encontrado.');
-  var code=f.content;
-  if(f.truncated){var r=await fetch(f.raw_url);code=await r.text()}
-  var p=parseD(g.description);
-  return{title:p.t,folder:p.f,code:code,t:g.updated_at,pub:g.public,owner:g.owner?g.owner.login:ME};
-}
-async function view(id){
-  app.innerHTML='<div class="card mu">Carregando…</div>';
-  try{
-    var x=await load(id),raw=rawUrl(x.owner,id),mine=TK&&ME&&x.owner===ME;
-    app.innerHTML='<div class="card"><b style="font-size:18px">'+esc(x.title)+'</b><div class="mu">'+(x.folder?''+esc(x.folder)+' · ':'')+fmt(x.t)+' · '+x.code.split('\n').length+' linhas · '+(x.pub?'<span class="warn">público</span>':'unlisted')+'</div>'+
-    '<div class="row"><button id="cp">Copiar script</button><button class="s" id="rw">Copiar URL</button>'+
-    '<button class="s" id="ls">Copiar loadstring</button>'+
-    (mine?'<button class="s" id="ed">Editar</button>'+(x.pub?'<button class="s" id="un">Tornar unlisted</button>':'')+'<button class="s" id="dl" style="color:#ff5c5c">Deletar</button>':'')+
-    '</div><div class="mu warn" id="vm"></div><pre><code>'+esc(x.code)+'</code></pre></div>';
-    document.getElementById('cp').onclick=function(){copy(x.code,this)};
-    document.getElementById('rw').onclick=function(){copy(raw+'?'+Date.now(),this)};
-    document.getElementById('ls').onclick=function(){copy('loadstring(game:HttpGet("'+raw+'?"..tick()))()',this)};
-    if(mine){
-      document.getElementById('ed').onclick=function(){editar(id,x)};
-      var un=document.getElementById('un');
-      if(un)un.onclick=async function(){
-        var m=document.getElementById('vm');m.textContent='Convertendo… (o link muda)';
-        var f={};f[FN]={content:x.code};
-        try{var g=await gh('/gists',{method:'POST',body:{description:mkD(x.folder,x.title),public:false,files:f}});
-          await gh('/gists/'+id,{method:'DELETE'});DEL[id]=1;delete NEW[id];NEW[g.id]=g;location.hash=g.id}
-        catch(e){m.textContent='Erro: '+e.message}
-      };
-      var dl=document.getElementById('dl'),arm=false;
-      dl.onclick=async function(){
-        if(!arm){arm=true;dl.textContent='Confirmar exclusão?';dl.style.background='#ff5c5c';dl.style.color='#fff';
-          setTimeout(function(){arm=false;dl.textContent='Deletar';dl.style.background='';dl.style.color='#ff5c5c'},4000);return}
-        try{await gh('/gists/'+id,{method:'DELETE'});DEL[id]=1;delete NEW[id];location.hash='meus'}catch(e){dl.textContent='Erro: '+e.message}
-      };
-    }
-  }catch(e){app.innerHTML='<div class="card warn">'+esc(e.message)+'</div>'}
-}
-function editar(id,x){
-  app.innerHTML='<div class="card"><b>Editar script</b><input id="et" maxlength="80" style="margin-top:10px">'+
-  '<div class="row"><select id="fs"></select></div>'+folderBox()+ioBar()+
-  '<textarea id="ec"></textarea><div class="row"><button id="sv">Salvar alterações</button><button class="s" id="cn">Cancelar</button><span class="mu" id="em"></span></div></div>';
-  document.getElementById('et').value=x.title;document.getElementById('ec').value=x.code;
-  if(x.folder&&FOLD.indexOf(x.folder)<0){FOLD.push(x.folder)}
-  fillSel(x.folder);
-  folderUI(function(n){fillSel(n)});
-  ioUI('ec','et');
-  loadFolders().then(function(){var e=document.getElementById('fs');if(e)fillSel(e.value)}).catch(function(){});
-  document.getElementById('cn').onclick=function(){view(id)};
-  document.getElementById('sv').onclick=async function(){
-    var c=document.getElementById('ec').value,t=document.getElementById('et').value.trim(),fo=document.getElementById('fs').value,m=document.getElementById('em');
-    if(!c.trim()){m.textContent='O script não pode ficar vazio.';return}
-    m.textContent='Salvando…';var f={};f[FN]={content:c};
-    try{var nd=mkD(fo,t);await gh('/gists/'+id,{method:'PATCH',body:{description:nd,files:f}});DESC[id]=nd;if(NEW[id])NEW[id].description=nd;view(id)}
-    catch(e){m.className='warn';m.textContent='Erro: '+e.message}
-  };
-}
-window.addEventListener('hashchange',route);
-route();
-</script>
-</body>
-</html>
+render(false);
+})();
+</script></body></html>

@@ -35,7 +35,7 @@ a.l{color:var(--ac)}
 </head>
 <body>
 <div class="w">
-<header><a href="#" class="logo">Paste<span>Script</span></a><nav><a href="#keys" id="nk">Keys</a><a href="#meus" id="nm">Meus scripts</a><a href="#" id="np">Paste</a></nav></header>
+<header><a href="#" class="logo">Paste<span>Script</span></a><nav><a href="#meus" id="nm">Meus scripts</a><a href="#" id="np">Paste</a></nav></header>
 <div id="app"></div>
 <div id="foot" class="mu" style="margin-top:24px"></div>
 </div>
@@ -60,7 +60,7 @@ async function gh(path,o){
   return j;
 }
 function rawUrl(owner,id){return'https://gist.githubusercontent.com/'+owner+'/'+id+'/raw/'+FN}
-function nav(){var h=location.hash.replace('#','');document.getElementById('nm').className=h==='meus'?'on':'';document.getElementById('nk').className=h==='keys'?'on':'';document.getElementById('np').className=(h==='meus'||h==='keys')?'':'on'}
+function nav(){var h=location.hash.replace('#','');document.getElementById('nm').className=h==='meus'?'on':'';document.getElementById('np').className=h==='meus'?'':'on'}
 function foot(){
   var f=document.getElementById('foot');
   f.innerHTML=TK?'Conectado'+(ME?' como <b>@'+esc(ME)+'</b>':'')+' · <a href="#" class="l" id="out">Desconectar</a>':'';
@@ -88,76 +88,7 @@ function connectCard(){
 function route(){
   nav();foot();
   var h=location.hash.replace('#','');
-  if(h==='meus')meus();else if(h==='keys')keys();else if(h)view(h);else home();
-}
-/* ===== KEYS (salvas num Gist secreto na sua conta) ===== */
-var KF='pastescript-keys.json',KID='';
-var KEYS_DEFAULT=[];
-async function loadKeys(){
-  var gs=await gh('/gists?per_page=100'),list=null;
-  for(var i=0;i<gs.length;i++){
-    if(gs[i].files&&gs[i].files[KF]){
-      KID=gs[i].id;
-      try{var c=await gh('/gists/'+KID);list=JSON.parse(c.files[KF].content)}catch(e){list=[]}
-      break;
-    }
-  }
-  if(!list){list=KEYS_DEFAULT.slice();await saveKeys(list)}
-  return list;
-}
-async function saveKeys(list){
-  var f={};f[KF]={content:JSON.stringify(list)};
-  if(KID)await gh('/gists/'+KID,{method:'PATCH',body:{files:f}});
-  else{var g=await gh('/gists',{method:'POST',body:{description:'PasteScript keys (não apagar)',public:false,files:f}});KID=g.id}
-}
-async function keys(){
-  if(!TK){connectCard();return}
-  app.innerHTML='<div class="card"><b>Keys dos scripts</b>'+
-  '<p class="mu">Lista das keys dos seus scripts, salva num Gist secreto na sua conta. Para uma key nova funcionar, ela também precisa estar no <code>CorrectKey</code> do script Lua.</p>'+
-  '<div class="row"><input id="kn" maxlength="40" placeholder="Nome (ex: GTVZ HUB BNN)" style="flex:1;min-width:140px"><input id="kk" maxlength="80" placeholder="Key (ex: GTVZ_XXXX)" style="flex:1;min-width:140px"><button id="ka" type="button">Adicionar key</button></div>'+
-  '<textarea id="kb" placeholder="Importar várias de uma vez, uma por linha:&#10;GTVZ_XXXX BNN&#10;GTVZ_YYYY SPD" style="min-height:90px"></textarea>'+
-  '<div class="row"><button id="ki" class="s" type="button">Importar lista</button></div>'+
-  '<div class="mu" id="km" style="margin-top:6px"></div><div id="kl" class="mu" style="margin-top:8px">Carregando…</div></div>';
-  var l=document.getElementById('kl'),km=document.getElementById('km'),list=[];
-  function draw(){
-    l.innerHTML='';
-    if(!list.length){l.textContent='Nenhuma key cadastrada.';return}
-    list.forEach(function(x,i){
-      var e=document.createElement('div');e.className='item';e.style.cursor='default';
-      e.innerHTML='<span><b>'+esc(x.n)+'</b><br><code>'+esc(x.k)+'</code></span>';
-      var g=document.createElement('span');g.style.cssText='display:flex;gap:6px;align-items:center';
-      var cp=document.createElement('button');cp.type='button';cp.className='s';cp.textContent='Copiar';cp.style.cssText='padding:4px 10px;font-size:12px';
-      cp.onclick=function(){copy(x.k,cp)};
-      var dl=document.createElement('button');dl.type='button';dl.className='s';dl.textContent='Remover';dl.style.cssText='color:#ff5c5c;padding:4px 10px;font-size:12px';
-      var arm=false;
-      dl.onclick=async function(){
-        if(!arm){arm=true;dl.textContent='Confirmar?';setTimeout(function(){arm=false;dl.textContent='Remover'},4000);return}
-        dl.disabled=true;
-        try{list.splice(i,1);await saveKeys(list);draw()}catch(er){km.className='warn';km.textContent='Erro: '+er.message;dl.disabled=false}
-      };
-      g.appendChild(cp);g.appendChild(dl);e.appendChild(g);l.appendChild(e);
-    });
-  }
-  document.getElementById('ka').onclick=async function(){
-    var n=document.getElementById('kn').value.trim(),k=document.getElementById('kk').value.trim();
-    if(!n||!k){km.className='warn';km.textContent='Preencha nome e key.';return}
-    km.className='mu';km.textContent='Salvando…';
-    try{list.push({n:n,k:k});await saveKeys(list);document.getElementById('kn').value='';document.getElementById('kk').value='';km.textContent='';draw()}
-    catch(er){list.pop();km.className='warn';km.textContent='Erro: '+er.message}
-  };
-  document.getElementById('ki').onclick=async function(){
-    var txt=document.getElementById('kb').value,added=[];
-    txt.split('\n').forEach(function(line){
-      var p=line.trim().split(/\s+/).filter(Boolean),key='',nm=[];
-      p.forEach(function(t){if(!key&&t.indexOf('_')>0)key=t;else nm.push(t)});
-      if(key&&!list.some(function(x){return x.k===key})){var o={n:nm.join(' ')||'Sem nome',k:key};list.push(o);added.push(o)}
-    });
-    if(!added.length){km.className='warn';km.textContent='Nada para importar (use: KEY NOME, uma por linha).';return}
-    km.className='mu';km.textContent='Salvando…';
-    try{await saveKeys(list);document.getElementById('kb').value='';km.textContent=added.length+' key(s) importada(s).';draw()}
-    catch(er){added.forEach(function(){list.pop()});km.className='warn';km.textContent='Erro: '+er.message}
-  };
-  try{list=await loadKeys();draw()}catch(e){l.className='warn';l.textContent='Erro ao carregar: '+e.message}
+  if(h==='meus')meus();else if(h)view(h);else home();
 }
 function parseD(d){d=d||'';var i=d.indexOf(SEP);return i>0?{f:d.slice(0,i),t:d.slice(i+SEP.length)||'Sem título'}:{f:'',t:d||'Sem título'}}
 function mkD(f,t){t=t||'Sem título';return f?f+SEP+t:t}

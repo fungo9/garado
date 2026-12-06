@@ -115,6 +115,8 @@ async function keys(){
   app.innerHTML='<div class="card"><b>Keys dos scripts</b>'+
   '<p class="mu">Lista das keys dos seus scripts, salva num Gist secreto na sua conta. Para uma key nova funcionar, ela também precisa estar no <code>CorrectKey</code> do script Lua.</p>'+
   '<div class="row"><input id="kn" maxlength="40" placeholder="Nome (ex: GTVZ HUB BNN)" style="flex:1;min-width:140px"><input id="kk" maxlength="80" placeholder="Key (ex: GTVZ_XXXX)" style="flex:1;min-width:140px"><button id="ka" type="button">Adicionar key</button></div>'+
+  '<textarea id="kb" placeholder="Importar várias de uma vez, uma por linha:&#10;GTVZ_XXXX BNN&#10;GTVZ_YYYY SPD" style="min-height:90px"></textarea>'+
+  '<div class="row"><button id="ki" class="s" type="button">Importar lista</button></div>'+
   '<div class="mu" id="km" style="margin-top:6px"></div><div id="kl" class="mu" style="margin-top:8px">Carregando…</div></div>';
   var l=document.getElementById('kl'),km=document.getElementById('km'),list=[];
   function draw(){
@@ -142,6 +144,18 @@ async function keys(){
     km.className='mu';km.textContent='Salvando…';
     try{list.push({n:n,k:k});await saveKeys(list);document.getElementById('kn').value='';document.getElementById('kk').value='';km.textContent='';draw()}
     catch(er){list.pop();km.className='warn';km.textContent='Erro: '+er.message}
+  };
+  document.getElementById('ki').onclick=async function(){
+    var txt=document.getElementById('kb').value,added=[];
+    txt.split('\n').forEach(function(line){
+      var p=line.trim().split(/\s+/).filter(Boolean),key='',nm=[];
+      p.forEach(function(t){if(!key&&t.indexOf('_')>0)key=t;else nm.push(t)});
+      if(key&&!list.some(function(x){return x.k===key})){var o={n:nm.join(' ')||'Sem nome',k:key};list.push(o);added.push(o)}
+    });
+    if(!added.length){km.className='warn';km.textContent='Nada para importar (use: KEY NOME, uma por linha).';return}
+    km.className='mu';km.textContent='Salvando…';
+    try{await saveKeys(list);document.getElementById('kb').value='';km.textContent=added.length+' key(s) importada(s).';draw()}
+    catch(er){added.forEach(function(){list.pop()});km.className='warn';km.textContent='Erro: '+er.message}
   };
   try{list=await loadKeys();draw()}catch(e){l.className='warn';l.textContent='Erro ao carregar: '+e.message}
 }

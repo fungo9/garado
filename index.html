@@ -168,7 +168,7 @@ function fillSel(sel){
   s.innerHTML='<option value="">Sem pasta</option>'+FOLD.map(function(n){return'<option value="'+esc(n)+'">'+esc(n)+'</option>'}).join('');
   s.value=FOLD.indexOf(sel)>=0?sel:'';
 }
-var MAXC=20000,MAXL=400,ED=null;
+var MAXC=10000,MAXL=400,ED=null;
 function split(s){
   var a=[],i=0,n=s.length;
   while(i<n){
@@ -182,49 +182,42 @@ function split(s){
 }
 function lines(s){var n=0,p=-1;while((p=s.indexOf('\n',p+1))>=0)n++;return n}
 function editor(ta){
-  var parts=[''],cur=0;
-  var nv=document.createElement('div');nv.className='row';
-  nv.innerHTML='<button type="button" class="s">‹</button><select></select><button type="button" class="s">›</button>';
-  ta.parentNode.insertBefore(nv,ta);
-  var el=nv.children,prev=el[0],sel=el[1],next=el[2];
+  var parts=[''],cur=0,qtd=1,mexendo=false;
   ta.spellcheck=false;ta.setAttribute('autocomplete','off');ta.setAttribute('autocorrect','off');ta.setAttribute('autocapitalize','off');
-  function keep(){parts[cur]=ta.value}
-  function menu(){
-    var l=1,h='';
-    parts.forEach(function(p,i){var k=lines(p);h+='<option value="'+i+'">Parte '+(i+1)+' de '+parts.length+' (linha '+l+')</option>';l+=k});
-    sel.innerHTML=h;sel.value=cur;
-    nv.style.display=parts.length>1?'':'none';
-    prev.disabled=cur===0;next.disabled=cur===parts.length-1;
+  function trecho(i){return parts.slice(i,i+2).join('')}
+  function keep(){
+    var p=split(ta.value);
+    parts.splice.apply(parts,[cur,qtd].concat(p));qtd=p.length;
   }
-  function show(i){
-    cur=i;var p=parts[i],longa=/[^\n]{1000}/.test(p);
+  function janela(i){cur=i;qtd=Math.min(2,parts.length-i);ta.value=trecho(i)}
+  function set(t){
+    t=String(t).replace(/\r\n?/g,'\n');parts=split(t);
+    var longa=/[^\n]{1000}/.test(t);
     ta.style.whiteSpace=longa?'pre-wrap':'pre';ta.style.wordBreak=longa?'break-all':'normal';
-    ta.value=p;ta.scrollTop=0;menu();
+    janela(0);ta.scrollTop=0;
   }
-  function set(s){parts=split(String(s).replace(/\r\n?/g,'\n'));show(0)}
   function get(){keep();return parts.join('')}
-  function goTo(pos,len){
-    var i=0;while(i<parts.length-1&&pos>=parts[i].length){pos-=parts[i].length;i++}
-    show(i);ta.focus();ta.setSelectionRange(pos,pos+len);
-    ta.scrollTop=Math.max(0,lines(parts[i].slice(0,pos))*19.5-100);
-  }
-  prev.onclick=function(){keep();show(cur-1)};
-  next.onclick=function(){keep();show(cur+1)};
-  sel.onchange=function(){keep();show(+sel.value)};
+  ta.addEventListener('scroll',function(){
+    if(mexendo)return;
+    var y=ta.scrollTop,desce=y+ta.clientHeight>=ta.scrollHeight-200,sobe=y<200;
+    if(!(desce||sobe))return;
+    keep();
+    var alvo=desce&&cur+2<parts.length?cur+1:(sobe&&cur>0?cur-1:-1);
+    if(alvo<0)return;
+    mexendo=true;
+    var antes,meio;
+    ta.value=trecho(cur);antes=ta.scrollHeight;
+    if(alvo>cur){ta.value=parts[alvo];meio=ta.scrollHeight;janela(alvo);ta.scrollTop=y-(antes-meio)}
+    else{ta.value=parts[cur];meio=ta.scrollHeight;janela(alvo);ta.scrollTop=y+(ta.scrollHeight-meio)}
+    requestAnimationFrame(function(){mexendo=false});
+  });
   ta.addEventListener('paste',function(e){
     var t=e.clipboardData&&e.clipboardData.getData('text');
-    if(!t||ta.value.length+t.length<=MAXC)return;
-    e.preventDefault();t=t.replace(/\r\n?/g,'\n');
-    var a=ta.selectionStart,b=ta.selectionEnd,antes=parts.slice(0,cur).join('')+ta.value.slice(0,a);
-    var all=antes+t+ta.value.slice(b)+parts.slice(cur+1).join('');
-    parts=split(all);goTo(antes.length+t.length,0);
+    if(!t||ta.value.length+t.length<=MAXC*2)return;
+    e.preventDefault();
+    var v=ta.value.slice(0,ta.selectionStart)+t+ta.value.slice(ta.selectionEnd);
+    set(parts.slice(0,cur).join('')+v+parts.slice(cur+qtd).join(''));
   });
-  ta.addEventListener('input',function(){
-    if(ta.value.length<=MAXC*2)return;
-    var pos=parts.slice(0,cur).join('').length+ta.selectionStart;
-    parts=split(get());goTo(pos,0);
-  });
-  menu();
   return ED={set:set,get:get};
 }
 function ioBar(cid,tid){
@@ -354,11 +347,12 @@ async function view(id,pronto){
     '<div class="row"><button id="cp">Copiar script</button><button class="s" id="rw">Copiar URL</button>'+
     '<button class="s" id="ls">Copiar loadstring</button>'+
     (mine?'<button class="s" id="ed">Editar</button>'+(x.pub?'<button class="s" id="un">Tornar unlisted</button>':'')+'<button class="s" id="dl" style="color:#ff5c5c">Deletar</button>':'')+
-    '</div><div class="mu warn" id="vm"></div><pre><code id="cd"></code></pre><div class="row" id="mais"><button class="s" id="mb">Mostrar mais</button><span class="mu">Copiar script copia o código inteiro.</span></div></div>';
+    '</div><div class="mu warn" id="vm"></div><pre><code id="cd"></code></pre></div>';
     var pt=split(x.code),n=0,cd=document.getElementById('cd');
     if(/[^\n]{1000}/.test(x.code))cd.parentNode.style.cssText='white-space:pre-wrap;word-break:break-all';
-    function mais(){cd.appendChild(document.createTextNode(pt[n++]));if(n>=pt.length)document.getElementById('mais').style.display='none'}
-    document.getElementById('mb').onclick=mais;mais();
+    var box=cd.parentNode;
+    function mais(){if(n<pt.length)cd.appendChild(document.createTextNode(pt[n++]))}
+    box.onscroll=function(){if(box.scrollTop+box.clientHeight>=box.scrollHeight-600)mais()};mais();mais();
     document.getElementById('cp').onclick=function(){copy(x.code,this)};
     document.getElementById('rw').onclick=function(){copy(raw+'?'+Date.now(),this)};
     document.getElementById('ls').onclick=function(){copy('loadstring(game:HttpGet("'+raw+'?"..tick()))()',this)};

@@ -182,18 +182,18 @@ function split(s){
 }
 function lines(s){var n=0,p=-1;while((p=s.indexOf('\n',p+1))>=0)n++;return n}
 function editor(ta){
-  var parts=[''],cur=0,from=0;
+  var parts=[''],cur=0;
   var nv=document.createElement('div');nv.className='row';
-  nv.innerHTML='<button type="button" class="s">‹</button><select></select><button type="button" class="s">›</button><input placeholder="Buscar no script" style="flex:1;min-width:140px"><button type="button" class="s">Buscar</button><span class="mu"></span>';
+  nv.innerHTML='<button type="button" class="s">‹</button><select></select><button type="button" class="s">›</button>';
   ta.parentNode.insertBefore(nv,ta);
-  var el=nv.children,prev=el[0],sel=el[1],next=el[2],busca=el[3],bb=el[4],info=el[5];
+  var el=nv.children,prev=el[0],sel=el[1],next=el[2];
   ta.spellcheck=false;ta.setAttribute('autocomplete','off');ta.setAttribute('autocorrect','off');ta.setAttribute('autocapitalize','off');
   function keep(){parts[cur]=ta.value}
   function menu(){
     var l=1,h='';
     parts.forEach(function(p,i){var k=lines(p);h+='<option value="'+i+'">Parte '+(i+1)+' de '+parts.length+' (linha '+l+')</option>';l+=k});
     sel.innerHTML=h;sel.value=cur;
-    prev.style.display=sel.style.display=next.style.display=parts.length>1?'':'none';
+    nv.style.display=parts.length>1?'':'none';
     prev.disabled=cur===0;next.disabled=cur===parts.length-1;
   }
   function show(i){
@@ -211,13 +211,6 @@ function editor(ta){
   prev.onclick=function(){keep();show(cur-1)};
   next.onclick=function(){keep();show(cur+1)};
   sel.onchange=function(){keep();show(+sel.value)};
-  function find(){
-    var q=busca.value;if(!q)return;
-    var all=get(),i=all.indexOf(q,from);if(i<0)i=all.indexOf(q);
-    if(i<0){info.textContent='Não encontrado';return}
-    info.textContent='';from=i+1;parts=split(all);goTo(i,q.length);
-  }
-  bb.onclick=find;busca.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();find()}};
   ta.addEventListener('paste',function(e){
     var t=e.clipboardData&&e.clipboardData.getData('text');
     if(!t||ta.value.length+t.length<=MAXC)return;

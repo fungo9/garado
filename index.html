@@ -381,6 +381,9 @@ function editar(id,x){
   '<textarea id="ec"></textarea><div class="row"><button id="sv">Salvar alterações</button><button class="s" id="cn">Cancelar</button><span class="mu" id="em"></span></div></div>';
   document.getElementById('et').value=x.title;editor(document.getElementById('ec')).set(x.code);
   var original=ED.get();
+  var lp=document.createElement('button');lp.type='button';lp.className='s';lp.textContent='Limpar texto';
+  lp.onclick=function(){ED.set('')};
+  document.getElementById('bp').after(lp);
   if(x.folder&&FOLD.indexOf(x.folder)<0){FOLD.push(x.folder)}
   fillSel(x.folder);
   folderUI(function(n){fillSel(n)});
